@@ -1,0 +1,1085 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sharon Black | YouTube Scriptwriter</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --gold: #C9A84C;
+    --gold-light: #E8D5A3;
+    --gold-muted: #8B6914;
+    --ink: #1A1410;
+    --warm-white: #FAF7F2;
+    --cream: #F2EDE3;
+    --muted: #7A6E62;
+    --rule: rgba(201,168,76,0.3);
+    --serif: 'Cormorant Garamond', Georgia, serif;
+    --sans: 'DM Sans', sans-serif;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: var(--sans);
+    background: var(--warm-white);
+    color: var(--ink);
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 1.25rem 4rem;
+    background: rgba(250,247,242,0.92);
+    backdrop-filter: blur(8px);
+    border-bottom: 0.5px solid var(--rule);
+  }
+
+  .nav-logo {
+    font-family: var(--serif);
+    font-size: 1.3rem;
+    font-weight: 400;
+    letter-spacing: 0.08em;
+    color: var(--ink);
+    text-decoration: none;
+  }
+
+  .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+  .nav-links a {
+    font-size: 0.78rem;
+    font-weight: 400;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--gold); }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    padding-top: 5rem;
+  }
+
+  .hero-left {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 6rem 4rem 6rem 4rem;
+    position: relative;
+  }
+
+  .hero-left::after {
+    content: '';
+    position: absolute; right: 0; top: 15%; bottom: 15%;
+    width: 0.5px;
+    background: var(--rule);
+  }
+
+  .hero-eyebrow {
+    font-size: 0.72rem;
+    font-weight: 400;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1.5rem;
+  }
+
+  .hero-name {
+    font-family: var(--serif);
+    font-size: clamp(3.5rem, 7vw, 6rem);
+    font-weight: 300;
+    line-height: 1.05;
+    letter-spacing: -0.01em;
+    color: var(--ink);
+    margin-bottom: 0.25em;
+  }
+
+  .hero-name em {
+    font-style: italic;
+    color: var(--gold);
+  }
+
+  .hero-tagline {
+    font-family: var(--serif);
+    font-size: 1.25rem;
+    font-weight: 300;
+    font-style: italic;
+    color: var(--muted);
+    margin-bottom: 2.5rem;
+    line-height: 1.5;
+  }
+
+  .hero-desc {
+    font-size: 0.95rem;
+    line-height: 1.8;
+    color: var(--muted);
+    max-width: 420px;
+    margin-bottom: 3rem;
+  }
+
+  .cta-row { display: flex; gap: 1rem; align-items: center; }
+
+  .btn-primary {
+    display: inline-block;
+    padding: 0.9rem 2.2rem;
+    background: var(--ink);
+    color: var(--warm-white);
+    font-size: 0.78rem;
+    font-weight: 400;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    text-decoration: none;
+    transition: background 0.2s, transform 0.15s;
+  }
+  .btn-primary:hover { background: var(--gold-muted); transform: translateY(-1px); }
+
+  .btn-ghost {
+    display: inline-block;
+    padding: 0.9rem 2.2rem;
+    border: 0.5px solid var(--ink);
+    color: var(--ink);
+    font-size: 0.78rem;
+    font-weight: 400;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    text-decoration: none;
+    transition: all 0.2s;
+  }
+  .btn-ghost:hover { background: var(--cream); }
+
+  .hero-right {
+    background: var(--cream);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 6rem 3rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-right::before {
+    content: '"';
+    position: absolute;
+    top: -2rem; left: 2rem;
+    font-family: var(--serif);
+    font-size: 20rem;
+    color: rgba(201,168,76,0.08);
+    line-height: 1;
+    pointer-events: none;
+    font-weight: 300;
+  }
+
+  .hero-stat-block {
+    width: 100%;
+    max-width: 340px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .hero-stat {
+    padding: 1.5rem 0;
+    border-bottom: 0.5px solid var(--rule);
+  }
+  .hero-stat:first-child { padding-top: 0; }
+
+  .stat-number {
+    font-family: var(--serif);
+    font-size: 2.8rem;
+    font-weight: 300;
+    color: var(--ink);
+    line-height: 1;
+  }
+
+  .stat-label {
+    font-size: 0.78rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-top: 0.3rem;
+  }
+
+  /* SECTION SCAFFOLDING */
+  section { padding: 7rem 4rem; }
+
+  .section-label {
+    font-size: 0.72rem;
+    font-weight: 400;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+  .section-label::before {
+    content: '';
+    display: block;
+    width: 2rem;
+    height: 0.5px;
+    background: var(--gold);
+  }
+
+  .section-title {
+    font-family: var(--serif);
+    font-size: clamp(2rem, 4vw, 3.2rem);
+    font-weight: 300;
+    line-height: 1.15;
+    margin-bottom: 1.5rem;
+  }
+
+  .section-title em { font-style: italic; color: var(--gold); }
+
+  /* SERVICES */
+  #services { background: var(--ink); }
+  #services .section-label { color: var(--gold); }
+  #services .section-label::before { background: var(--gold); }
+  #services .section-title { color: var(--warm-white); }
+
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0;
+    margin-top: 4rem;
+    border: 0.5px solid rgba(255,255,255,0.08);
+  }
+
+  .service-card {
+    padding: 2.5rem;
+    border-right: 0.5px solid rgba(255,255,255,0.08);
+    border-bottom: 0.5px solid rgba(255,255,255,0.08);
+    transition: background 0.2s;
+  }
+  .service-card:hover { background: rgba(201,168,76,0.06); }
+  .service-card:nth-child(3n) { border-right: none; }
+
+  .service-num {
+    font-family: var(--serif);
+    font-size: 2.5rem;
+    font-weight: 300;
+    color: rgba(201,168,76,0.3);
+    line-height: 1;
+    margin-bottom: 1.2rem;
+  }
+
+  .service-name {
+    font-family: var(--serif);
+    font-size: 1.3rem;
+    font-weight: 400;
+    color: var(--warm-white);
+    margin-bottom: 0.75rem;
+  }
+
+  .service-desc {
+    font-size: 0.88rem;
+    color: rgba(250,247,242,0.5);
+    line-height: 1.7;
+  }
+
+  /* NICHES */
+  #niches { background: var(--cream); }
+
+  .niches-intro {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    margin-bottom: 4rem;
+    align-items: end;
+  }
+
+  .niches-body {
+    font-size: 0.95rem;
+    color: var(--muted);
+    line-height: 1.8;
+  }
+
+  .niche-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 2rem;
+  }
+
+  .niche-tag {
+    padding: 0.55rem 1.25rem;
+    border: 0.5px solid var(--gold);
+    font-size: 0.78rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--gold-muted);
+    font-weight: 400;
+    transition: all 0.2s;
+  }
+  .niche-tag:hover { background: var(--gold); color: var(--warm-white); }
+
+  /* PROCESS */
+  #process { background: var(--warm-white); }
+
+  .process-steps {
+    margin-top: 4rem;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0;
+    border-top: 0.5px solid var(--rule);
+    border-left: 0.5px solid var(--rule);
+  }
+
+  .process-step {
+    padding: 2.5rem 2rem;
+    border-right: 0.5px solid var(--rule);
+    border-bottom: 0.5px solid var(--rule);
+  }
+
+  .process-step-num {
+    font-family: var(--serif);
+    font-size: 1rem;
+    color: var(--gold);
+    font-style: italic;
+    margin-bottom: 1.2rem;
+  }
+
+  .process-step-title {
+    font-family: var(--serif);
+    font-size: 1.2rem;
+    font-weight: 400;
+    margin-bottom: 0.75rem;
+  }
+
+  .process-step-desc {
+    font-size: 0.85rem;
+    color: var(--muted);
+    line-height: 1.7;
+  }
+
+  /* FRAMEWORK */
+  #framework { background: var(--cream); }
+
+  .framework-grid {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 6rem;
+    margin-top: 3rem;
+    align-items: start;
+  }
+
+  .framework-list { list-style: none; }
+  .framework-item {
+    display: flex;
+    gap: 1.5rem;
+    padding: 1.5rem 0;
+    border-bottom: 0.5px solid var(--rule);
+    align-items: flex-start;
+  }
+
+  .framework-icon {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: var(--ink);
+    color: var(--gold);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--serif);
+    font-size: 0.78rem;
+    flex-shrink: 0;
+    margin-top: 0.2rem;
+  }
+
+  .framework-text strong {
+    display: block;
+    font-family: var(--serif);
+    font-size: 1.05rem;
+    font-weight: 400;
+    margin-bottom: 0.25rem;
+  }
+
+  .framework-text span {
+    font-size: 0.85rem;
+    color: var(--muted);
+    line-height: 1.6;
+  }
+
+  .framework-pullquote {
+    background: var(--ink);
+    padding: 3rem;
+    position: sticky;
+    top: 7rem;
+  }
+
+  .pullquote-text {
+    font-family: var(--serif);
+    font-size: 1.6rem;
+    font-weight: 300;
+    font-style: italic;
+    color: var(--warm-white);
+    line-height: 1.5;
+    margin-bottom: 2rem;
+  }
+
+  .pullquote-text em { color: var(--gold); font-style: normal; }
+
+  .pullquote-attr {
+    font-size: 0.75rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: rgba(250,247,242,0.4);
+  }
+
+  /* SAMPLES */
+  #samples { background: var(--warm-white); }
+
+  .samples-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 2rem;
+    margin-top: 3.5rem;
+  }
+
+  .sample-card {
+    border: 0.5px solid rgba(26,20,16,0.12);
+    padding: 2.5rem;
+    transition: border-color 0.2s, transform 0.15s;
+    position: relative;
+    overflow: hidden;
+  }
+  .sample-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: var(--gold);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.3s;
+  }
+  .sample-card:hover { border-color: var(--gold); transform: translateY(-2px); }
+  .sample-card:hover::before { transform: scaleX(1); }
+
+  .sample-niche {
+    font-size: 0.68rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 0.75rem;
+  }
+
+  .sample-title {
+    font-family: var(--serif);
+    font-size: 1.25rem;
+    font-weight: 400;
+    margin-bottom: 0.75rem;
+    line-height: 1.35;
+  }
+
+  .sample-hook {
+    font-family: var(--serif);
+    font-size: 0.92rem;
+    font-style: italic;
+    color: var(--muted);
+    border-left: 2px solid var(--gold-light);
+    padding-left: 1rem;
+    margin-bottom: 1rem;
+    line-height: 1.6;
+  }
+
+  .sample-meta {
+    font-size: 0.78rem;
+    color: rgba(122,110,98,0.7);
+    display: flex;
+    gap: 1.5rem;
+  }
+
+  /* ABOUT */
+  #about {
+    background: var(--ink);
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: 6rem;
+    align-items: center;
+  }
+
+  #about .section-label { color: var(--gold); }
+  #about .section-label::before { background: var(--gold); }
+  #about .section-title { color: var(--warm-white); }
+
+  .about-body {
+    font-size: 0.95rem;
+    color: rgba(250,247,242,0.6);
+    line-height: 1.85;
+    margin-bottom: 2rem;
+  }
+
+  .about-facts {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+  }
+
+  .about-fact {
+    border-left: 2px solid var(--gold);
+    padding-left: 1rem;
+  }
+
+  .about-fact-value {
+    font-family: var(--serif);
+    font-size: 1.6rem;
+    font-weight: 300;
+    color: var(--warm-white);
+  }
+
+  .about-fact-label {
+    font-size: 0.72rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: rgba(250,247,242,0.4);
+    margin-top: 0.2rem;
+  }
+
+  .about-visual {
+    position: relative;
+    height: 420px;
+    background: rgba(201,168,76,0.05);
+    border: 0.5px solid rgba(201,168,76,0.2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .about-visual-text {
+    font-family: var(--serif);
+    font-size: 5rem;
+    font-weight: 300;
+    font-style: italic;
+    color: rgba(201,168,76,0.25);
+    text-align: center;
+    line-height: 1.1;
+  }
+
+  /* CONTACT */
+  #contact { background: var(--warm-white); }
+
+  .contact-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6rem;
+    margin-top: 4rem;
+  }
+
+  .contact-info p {
+    font-size: 0.95rem;
+    color: var(--muted);
+    line-height: 1.8;
+    margin-bottom: 2rem;
+  }
+
+  .contact-links { list-style: none; }
+  .contact-links li {
+    padding: 1rem 0;
+    border-bottom: 0.5px solid var(--rule);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .contact-link-label {
+    font-size: 0.72rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .contact-link-val {
+    font-family: var(--serif);
+    font-size: 1rem;
+    color: var(--ink);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  .contact-link-val:hover { color: var(--gold); }
+
+  .contact-form-note {
+    font-family: var(--serif);
+    font-size: 1.8rem;
+    font-weight: 300;
+    font-style: italic;
+    color: var(--ink);
+    line-height: 1.4;
+    margin-bottom: 2.5rem;
+  }
+
+  .contact-form-note em { color: var(--gold); font-style: normal; }
+
+  .form-field {
+    margin-bottom: 1.5rem;
+  }
+
+  .form-field label {
+    display: block;
+    font-size: 0.72rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 0.5rem;
+  }
+
+  .form-field input,
+  .form-field textarea,
+  .form-field select {
+    width: 100%;
+    padding: 0.85rem 1rem;
+    border: 0.5px solid rgba(26,20,16,0.2);
+    background: transparent;
+    font-family: var(--sans);
+    font-size: 0.95rem;
+    color: var(--ink);
+    outline: none;
+    transition: border-color 0.2s;
+    appearance: none;
+  }
+
+  .form-field input:focus,
+  .form-field textarea:focus,
+  .form-field select:focus { border-color: var(--gold); }
+
+  .form-field textarea { resize: vertical; min-height: 120px; }
+
+  .form-submit {
+    display: inline-block;
+    padding: 0.9rem 3rem;
+    background: var(--gold-muted);
+    color: var(--warm-white);
+    font-size: 0.78rem;
+    font-weight: 400;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    border: none;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.15s;
+    font-family: var(--sans);
+  }
+  .form-submit:hover { background: var(--ink); transform: translateY(-1px); }
+
+  /* FOOTER */
+  footer {
+    padding: 2.5rem 4rem;
+    background: var(--ink);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-top: 0.5px solid rgba(201,168,76,0.2);
+  }
+
+  .footer-copy {
+    font-size: 0.78rem;
+    color: rgba(250,247,242,0.3);
+    letter-spacing: 0.05em;
+  }
+
+  .footer-logo {
+    font-family: var(--serif);
+    font-size: 1.1rem;
+    font-weight: 300;
+    color: rgba(250,247,242,0.5);
+    letter-spacing: 0.08em;
+  }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .hero-left > * {
+    opacity: 0;
+    animation: fadeUp 0.7s ease forwards;
+  }
+  .hero-left > *:nth-child(1) { animation-delay: 0.1s; }
+  .hero-left > *:nth-child(2) { animation-delay: 0.25s; }
+  .hero-left > *:nth-child(3) { animation-delay: 0.4s; }
+  .hero-left > *:nth-child(4) { animation-delay: 0.5s; }
+  .hero-left > *:nth-child(5) { animation-delay: 0.6s; }
+
+  /* RESPONSIVE */
+  @media (max-width: 900px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { display: none; }
+    .hero { grid-template-columns: 1fr; }
+    .hero-right { display: none; }
+    .hero-left { padding: 6rem 1.5rem 4rem; }
+    section { padding: 5rem 1.5rem; }
+    .services-grid { grid-template-columns: 1fr; }
+    .service-card:nth-child(3n) { border-right: 0.5px solid rgba(255,255,255,0.08); }
+    .niches-intro { grid-template-columns: 1fr; gap: 2rem; }
+    .process-steps { grid-template-columns: 1fr 1fr; }
+    .framework-grid { grid-template-columns: 1fr; gap: 3rem; }
+    .framework-pullquote { position: static; }
+    .samples-grid { grid-template-columns: 1fr; }
+    #about { grid-template-columns: 1fr; gap: 3rem; }
+    .about-visual { display: none; }
+    .contact-layout { grid-template-columns: 1fr; gap: 3rem; }
+    footer { flex-direction: column; gap: 1rem; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">Sharon Black</a>
+  <ul class="nav-links">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#niches">Niches</a></li>
+    <li><a href="#process">Process</a></li>
+    <li><a href="#samples">Work</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-left">
+    <p class="hero-eyebrow">YouTube Scriptwriter</p>
+    <h1 class="hero-name">Sharon<br><em>Black</em></h1>
+    <p class="hero-tagline">Scripts that hold attention<br>from the first word to the last.</p>
+    <p class="hero-desc">I write story-driven YouTube scripts for channels that care about retention. Every script is engineered with a contradiction-based hook, a spine your audience can feel, and a close that actually earns its landing.</p>
+    <div class="cta-row">
+      <a href="#contact" class="btn-primary">Work With Me</a>
+      <a href="#samples" class="btn-ghost">See Scripts</a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-stat-block">
+      <div class="hero-stat">
+        <div class="stat-number">7+</div>
+        <div class="stat-label">Retention triggers per script</div>
+      </div>
+      <div class="hero-stat">
+        <div class="stat-number">6</div>
+        <div class="stat-label">Active niches covered</div>
+      </div>
+      <div class="hero-stat">
+        <div class="stat-number">2–3</div>
+        <div class="stat-label">Scripts delivered per week</div>
+      </div>
+      <div class="hero-stat">
+        <div class="stat-number">∞</div>
+        <div class="stat-label">Rewrites until it's right</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <p class="section-label">What I offer</p>
+  <h2 class="section-title" style="color:var(--warm-white);">Scripts built to <em>perform</em></h2>
+  <div class="services-grid">
+    <div class="service-card">
+      <div class="service-num">01</div>
+      <div class="service-name">Documentary & History</div>
+      <p class="service-desc">Narrative arcs that read like journalism and move like cinema. Ideal for 10–20 min deep-dive channels with an audience that rewards patience.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-num">02</div>
+      <div class="service-name">Finance & Business</div>
+      <p class="service-desc">Complex ideas translated into compelling story. For channels at the intersection of money, mindset, and decision-making — 15–25 min long-form.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-num">03</div>
+      <div class="service-name">True Crime & Iceberg</div>
+      <p class="service-desc">Pacing-driven scripts engineered for binge retention. Cold opens that arrest. Pacing beats every 90 seconds. Closes that haunt.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-num">04</div>
+      <div class="service-name">Self-Improvement</div>
+      <p class="service-desc">Psychology-backed, identity-shifting scripts for channels targeting men's health, growth, and reinvention. Warm, direct, no filler.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-num">05</div>
+      <div class="service-name">Lifestyle & Culture</div>
+      <p class="service-desc">From cigar culture to travel to food — scripts with a strong editorial voice, sensory language, and an operator-to-operator authenticity.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-num">06</div>
+      <div class="service-name">Internet & Creator</div>
+      <p class="service-desc">Documentary-style internet histories and creator profiles. Deep research, emotional throughline, Reddit-era pacing for modern audiences.</p>
+    </div>
+  </div>
+</section>
+
+<!-- NICHES -->
+<section id="niches">
+  <div class="niches-intro">
+    <div>
+      <p class="section-label">Specialisations</p>
+      <h2 class="section-title">Niches I know<br><em>deeply</em></h2>
+    </div>
+    <p class="niches-body">Good scripts don't just follow structure — they speak the language of the niche. I've written extensively across these verticals, which means I arrive with research depth, not just writing craft.</p>
+  </div>
+  <div class="niche-tags">
+    <span class="niche-tag">History</span>
+    <span class="niche-tag">Documentary</span>
+    <span class="niche-tag">Personal Finance</span>
+    <span class="niche-tag">Investing</span>
+    <span class="niche-tag">Self-Improvement</span>
+    <span class="niche-tag">Men's Health</span>
+    <span class="niche-tag">True Crime</span>
+    <span class="niche-tag">Cigar Culture</span>
+    <span class="niche-tag">Geopolitics</span>
+    <span class="niche-tag">Infrastructure</span>
+    <span class="niche-tag">Internet Culture</span>
+    <span class="niche-tag">Food & Beverage</span>
+    <span class="niche-tag">Psychology</span>
+    <span class="niche-tag">Creator Economy</span>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section id="process">
+  <p class="section-label">How I work</p>
+  <h2 class="section-title">From brief to <em>broadcast-ready</em></h2>
+  <div class="process-steps">
+    <div class="process-step">
+      <div class="process-step-num">One</div>
+      <h3 class="process-step-title">Brief & Channel Audit</h3>
+      <p class="process-step-desc">I study your channel, your top performers, your retention graphs (if available), and the gap between where you are and where the script can take you.</p>
+    </div>
+    <div class="process-step">
+      <div class="process-step-num">Two</div>
+      <h3 class="process-step-title">Hook & Structure</h3>
+      <p class="process-step-desc">Before a word of body copy, I map the contradiction, the emotional arc, and the narrative spine. This is where most scripts either win or lose their audience.</p>
+    </div>
+    <div class="process-step">
+      <div class="process-step-num">Three</div>
+      <h3 class="process-step-title">Full Draft Delivery</h3>
+      <p class="process-step-desc">Delivered as a formatted Word document. Includes director's notes, pacing annotations, and scene-level retention commentary where relevant.</p>
+    </div>
+    <div class="process-step">
+      <div class="process-step-num">Four</div>
+      <h3 class="process-step-title">Revisions & Handoff</h3>
+      <p class="process-step-desc">One full revision round included. I take notes seriously. The script isn't done until it sounds like your channel — not like a template.</p>
+    </div>
+  </div>
+</section>
+
+<!-- FRAMEWORK -->
+<section id="framework">
+  <div class="framework-grid">
+    <div>
+      <p class="section-label">The Sharon Black Method</p>
+      <h2 class="section-title">A framework,<br>not a <em>formula</em></h2>
+      <ul class="framework-list">
+        <li class="framework-item">
+          <div class="framework-icon">I</div>
+          <div class="framework-text">
+            <strong>Contradiction-Based Hooks</strong>
+            <span>Every script opens on a tension. Not a question — a collision. Two things that shouldn't coexist, but do.</span>
+          </div>
+        </li>
+        <li class="framework-item">
+          <div class="framework-icon">II</div>
+          <div class="framework-text">
+            <strong>Russian Doll Narrative Structure</strong>
+            <span>Stories nested inside stories. Each layer rewards continued watching and deepens the central thesis.</span>
+          </div>
+        </li>
+        <li class="framework-item">
+          <div class="framework-icon">III</div>
+          <div class="framework-text">
+            <strong>7+ Retention Triggers</strong>
+            <span>Pattern interrupts, loops, stakes escalation, micro-cliffhangers, and identity-reflection beats — mapped and placed intentionally.</span>
+          </div>
+        </li>
+        <li class="framework-item">
+          <div class="framework-icon">IV</div>
+          <div class="framework-text">
+            <strong>Pre-Mapped Emotional Arc</strong>
+            <span>Curiosity → investment → payoff → identity shift. Every script moves through emotional gear changes.</span>
+          </div>
+        </li>
+        <li class="framework-item">
+          <div class="framework-icon">V</div>
+          <div class="framework-text">
+            <strong>Five Language Rules</strong>
+            <span>Specific over vague. Active over passive. Human over clinical. Sensory over abstract. Earned emotion over stated emotion.</span>
+          </div>
+        </li>
+        <li class="framework-item">
+          <div class="framework-icon">VI</div>
+          <div class="framework-text">
+            <strong>Identity-Based CTA</strong>
+            <span>Closes that reflect who the viewer has just decided to be — not a generic subscribe prompt, but a mirror.</span>
+          </div>
+        </li>
+      </ul>
+    </div>
+    <div>
+      <div class="framework-pullquote">
+        <p class="pullquote-text">"The script isn't the product. <em>Retention</em> is the product. The script is just how we get there."</p>
+        <p class="pullquote-attr">— Sharon Black, on the work</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SAMPLE SCRIPTS -->
+<section id="samples">
+  <p class="section-label">Script Samples</p>
+  <h2 class="section-title">A look at the <em>work</em></h2>
+  <div class="samples-grid">
+    <div class="sample-card">
+      <p class="sample-niche">History / Documentary</p>
+      <h3 class="sample-title">The Most Cursed Jobs in History Nobody Warned You About</h3>
+      <p class="sample-hook">"Before you complain about your commute, let me tell you about the man whose entire job was to taste the king's food — and die first if it was poisoned."</p>
+      <div class="sample-meta">
+        <span>~10 min</span>
+        <span>Chat History format</span>
+        <span>Hook-led</span>
+      </div>
+    </div>
+    <div class="sample-card">
+      <p class="sample-niche">Internet Documentary</p>
+      <h3 class="sample-title">The Rise and Fall of Reckful: The Streamer Who Broke the Internet's Heart</h3>
+      <p class="sample-hook">"He was the best World of Warcraft player on earth. And nobody in the world felt more alone."</p>
+      <div class="sample-meta">
+        <span>~18 min</span>
+        <span>Ryan Pictures style</span>
+        <span>Deep research</span>
+      </div>
+    </div>
+    <div class="sample-card">
+      <p class="sample-niche">Finance</p>
+      <h3 class="sample-title">Why Most People Will Never Be Rich (And What Actually Separates the Ones Who Are)</h3>
+      <p class="sample-hook">"It's not income. It's not luck. It's not even effort. It's one decision most people make before they're 25 — and most don't realise they made it."</p>
+      <div class="sample-meta">
+        <span>~20 min</span>
+        <span>Long-form finance</span>
+        <span>Identity arc</span>
+      </div>
+    </div>
+    <div class="sample-card">
+      <p class="sample-niche">Self-Improvement / Men's Health</p>
+      <h3 class="sample-title">The Discipline Trap: Why Motivation Fails and What Actually Builds Consistent Men</h3>
+      <p class="sample-hook">"Every man who ever said 'I just need more discipline' was solving the wrong problem."</p>
+      <div class="sample-meta">
+        <span>~12 min</span>
+        <span>Smart.adjacent</span>
+        <span>Psychology-backed</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div>
+    <p class="section-label">About</p>
+    <h2 class="section-title">The writer<br>behind the <em>words</em></h2>
+    <p class="about-body">I'm Sharon Black — a scriptwriter working at the intersection of storytelling craft and retention science. I write for YouTube channels that take their audience seriously: channels with a clear voice, a real niche, and ambitions beyond average view duration.</p>
+    <p class="about-body">My background is in medicine, which means I write with clinical precision and an obsession with what's actually true. My scripts don't guess at psychology — they're built on it.</p>
+    <p class="about-body">I'm based in Nigeria and work with channel operators globally. I typically have capacity for 2–3 new channel relationships per month.</p>
+    <div class="about-facts">
+      <div class="about-fact">
+        <div class="about-fact-value">2–3</div>
+        <div class="about-fact-label">Scripts per week</div>
+      </div>
+      <div class="about-fact">
+        <div class="about-fact-value">6+</div>
+        <div class="about-fact-label">Niches covered</div>
+      </div>
+      <div class="about-fact">
+        <div class="about-fact-value">48hr</div>
+        <div class="about-fact-label">Standard turnaround</div>
+      </div>
+      <div class="about-fact">
+        <div class="about-fact-value">100%</div>
+        <div class="about-fact-label">Revision commitment</div>
+      </div>
+    </div>
+  </div>
+  <div class="about-visual">
+    <p class="about-visual-text">Story<br><em>first.</em><br>Always.</p>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <p class="section-label">Get in touch</p>
+  <h2 class="section-title">Let's build something<br>worth <em>watching</em></h2>
+  <div class="contact-layout">
+    <div class="contact-info">
+      <p>I work with channel operators who are serious about growth and willing to invest in the quality of their scripts. If that's you, let's talk.</p>
+      <p>I respond to all enquiries within 24 hours. For urgent briefs, mention it in your message and I'll prioritise accordingly.</p>
+      <ul class="contact-links">
+        <li>
+          <span class="contact-link-label">Email</span>
+          <a href="mailto:hello@sharonblack.co" class="contact-link-val">hello@sharonblack.co</a>
+        </li>
+        <li>
+          <span class="contact-link-label">Instagram</span>
+          <a href="https://instagram.com/sharonblackwrites" class="contact-link-val" target="_blank">@sharonblackwrites</a>
+        </li>
+        <li>
+          <span class="contact-link-label">Twitter / X</span>
+          <a href="https://x.com/sharonblackwrites" class="contact-link-val" target="_blank">@sharonblackwrites</a>
+        </li>
+        <li>
+          <span class="contact-link-label">Upwork</span>
+          <a href="#" class="contact-link-val">Sharon Black</a>
+        </li>
+      </ul>
+    </div>
+    <div>
+      <p class="contact-form-note">Tell me about your<br>channel and what you<br>need <em>next.</em></p>
+      <div class="form-field">
+        <label>Your Name</label>
+        <input type="text" placeholder="Jane Smith">
+      </div>
+      <div class="form-field">
+        <label>Channel / Company</label>
+        <input type="text" placeholder="Your YouTube channel or brand">
+      </div>
+      <div class="form-field">
+        <label>Niche</label>
+        <select>
+          <option value="">Select a niche</option>
+          <option>History / Documentary</option>
+          <option>Finance / Business</option>
+          <option>True Crime / Iceberg</option>
+          <option>Self-Improvement</option>
+          <option>Lifestyle / Culture</option>
+          <option>Internet / Creator</option>
+          <option>Other</option>
+        </select>
+      </div>
+      <div class="form-field">
+        <label>What do you need?</label>
+        <textarea placeholder="Tell me about your channel, your current challenges, and what kind of script support you're looking for..."></textarea>
+      </div>
+      <button class="form-submit">Send Enquiry →</button>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <span class="footer-logo">Sharon Black</span>
+  <span class="footer-copy">© 2026 Sharon Black. YouTube Scriptwriter.</span>
+  <span class="footer-copy">Jos, Nigeria — Working globally</span>
+</footer>
+
+</body>
+</html>
